@@ -1,0 +1,59 @@
+.filtersRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  align-items: flex-end;
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.label {
+  font-size: 0.8rem;
+  color: #6b7280;
+}
+
+.select {
+  padding: 0.4rem 0.7rem;
+  border-radius: 0.75rem;
+  border: 1px solid #e5e7eb;
+  font-size: 0.85rem;
+  background: #ffffff;
+}
+
+.viewToggle {
+  margin-left: auto;
+  display: flex;
+  gap: 0.4rem;
+}
+
+.viewButton {
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
+  border: 1px solid #e5e7eb;
+  background: #f9fafb;
+  color: #6b7280;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.viewActive {
+  background: #2563eb;
+  border-color: #2563eb;
+  color: #ffffff;
+}
+
+@media (max-width: 768px) {
+  .filtersRow {
+    align-items: stretch;
+  }
+
+  .viewToggle {
+    margin-left: 0;
+  }
+}
+

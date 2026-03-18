@@ -1,0 +1,31 @@
+.dashboard {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-bottom: 2rem;
+}
+
+.content {
+  background: #ffffff;
+  margin: 0 2rem 2rem;
+  padding: 1.5rem;
+  border-radius: 1.5rem;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+}
+
+.emptyState {
+  padding: 2rem;
+  text-align: center;
+  color: #6b7280;
+}
+
+@media (max-width: 768px) {
+  .dashboard {
+    padding-bottom: 1rem;
+  }
+
+  .content {
+    margin: 0 1rem 1rem;
+    padding: 1rem;
+  }
+}
+

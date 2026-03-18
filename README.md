@@ -1,36 +1,169 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+## Events Dashboard (Next.js + TypeScript)
 
-## Getting Started
+Приложение для управления мероприятиями (концерты, конференции, вебинары, встречи) с удобным дашбордом, фильтрами, избранным, пагинацией и экспортом данных.
 
-First, run the development server:
+### Стек технологий
+
+- **Next.js 15 (app router)** — server/client components.
+- **React** с хуками (`useState`, `useReducer`, `useEffect`, `useMemo`).
+- **TypeScript** — строгая типизация данных и компонентов.
+- **CSS Modules** — модульные стили для каждого компонента.
+- **localStorage** — локальное хранение списка мероприятий.
+
+---
+
+### Запуск проекта
+
+1. Установить зависимости:
+
+```bash
+npm install
+```
+
+2. Запустить dev‑сервер:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+3. Открыть приложение в браузере:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- `http://localhost:3000`
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+---
 
-## Learn More
+### Основные возможности
 
-To learn more about Next.js, take a look at the following resources:
+- **Просмотр мероприятий**
+  - Отображение в виде **карточек** (по умолчанию) или **таблицы**.
+  - Для каждого мероприятия показываются:
+    - название,
+    - описание,
+    - дата и время,
+    - категория (конференция / вебинар / встреча / концерт),
+    - статус (запланировано / завершено / отменено),
+    - признак «избранное».
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- **Создание и редактирование**
+  - Модальное окно «Добавить/Редактировать мероприятие».
+  - Поля:
+    - название (обязательное),
+    - описание,
+    - дата и время (обязательные, не могут быть в прошлом),
+    - категория,
+    - статус,
+    - флаг «избранное»,
+    - путь к изображению (например, `/justin.jpg`) для фотографии карточки.
+  - Валидация:
+    - нельзя сохранить пустое название;
+    - нельзя сохранить дату/время в прошлом;
+    - ошибки отображаются под полями.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- **Удаление**
+  - Кнопка «Удалить» на карточке/строке таблицы.
+  - Подтверждение в модальном окне перед реальным удалением.
 
-## Deploy on Vercel
+- **Фильтрация и сортировка**
+  - Фильтр по **категории** и **статусу**.
+  - Вкладки:
+    - «Все мероприятия»,
+    - «Избранные» (как аналог блока *Upcoming Events*).
+  - Сортировка:
+    - по дате,
+    - по названию,
+    - порядок по возрастанию/убыванию.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- **Поиск**
+  - Строка поиска в шапке (`Header`) по названию и описанию мероприятия (регистр не важен).
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **Избранное**
+  - Переключатель «звёздочка» на карточке/строке таблицы.
+  - Вкладка «Избранные» показывает только помеченные мероприятия.
+
+- **Пагинация**
+  - Постраничный вывод с компонентом `Pagination` (6 карточек на страницу).
+  - Кнопки «Назад / Вперёд» и номера страниц.
+
+- **Экспорт в JSON**
+  - Кнопка «Экспорт JSON» в шапке.
+  - Экспортирует **текущий отфильтрованный и отсортированный список** мероприятий в файл `events.json`.
+
+---
+
+### Архитектура и структура проекта
+
+Основные директории:
+
+- `app/`
+  - `layout.tsx` — базовый layout приложения.
+  - `page.tsx` — server component, передаёт мок‑данные в клиентский дашборд.
+  - `components/`
+    - `Header/`
+      - `Header.tsx` — шапка дашборда (заголовок, поиск, кнопки экспорта и добавления).
+      - `Header.module.css` — стили хедера.
+    - `EventDashboard/`
+      - `EventDashboard.tsx` — главный client component:
+        - хранит состояние (мероприятия, фильтры, вид, пагинацию),
+        - синхронизирует данные с `localStorage`,
+        - собирает все подкомпоненты UI.
+      - `EventDashboard.module.css` — стили контейнера и контента.
+      - Подпапки по компонентам:
+        - `EventCard/` — отдельная карточка мероприятия.
+        - `EventCards/` — сетка карточек.
+        - `EventTable/` — табличное отображение.
+        - `EventForm/` — форма создания/редактирования.
+        - `EventFilters/` — панель фильтров и сортировки.
+        - `EventTabs/` — вкладки «Все / Избранные».
+        - `Pagination/` — постраничная навигация.
+        - `ConfirmDialog/` — модальное окно подтверждения удаления.
+        - `Notification/` — всплывающие уведомления.
+
+- `lib/`
+  - `types.ts` — типы:
+    - `Event`, `EventCategory`, `EventStatus`,
+    - `SortField`, `SortOrder`,
+    - `EventFilters`.
+  - `eventsMock.ts` — мок‑данные (12 заранее созданных мероприятий с фото).
+  - `storage.ts` — обёртка над `localStorage`:
+    - `loadEvents()`,
+    - `saveEvents(events)`.
+  - `eventsService.ts` — бизнес‑логика:
+    - `addEvent`, `updateEvent`, `deleteEvent`, `toggleFavorite`,
+    - `filterEvents`, `sortEvents`, `paginateEvents`.
+
+- `public/`
+  - JPEG‑изображения для карточек (`concert.jpg`, `justin.jpg`, `conference*.jpg`, `festival.jpg`, `react.jpg`, `study*.jpg` и т.д.).
+
+Состояние в `EventDashboard` управляется через `useReducer`, что упрощает добавление новых действий (например, изменение размера страницы, расширение фильтров и т.п.).
+
+---
+
+### Использование изображений для мероприятий
+
+- Все картинки лежат в папке `public/` и доступны по пути, начинающемуся с `/`, например:
+  - `/justin.jpg`
+  - `/conference3.jpg`
+  - `/festival.jpg`
+- В карточках:
+  - Если у события заполнено `imageSrc` — используется именно оно.
+  - Если нет — автоматически подбирается изображение по названию и/или категории (функция `getImageSrc` в `EventCard.tsx`).
+
+---
+
+### Реализованные опциональные функции
+
+- Поиск мероприятий по названию/описанию.
+- Фильтрация по категории и статусу.
+- Избранные мероприятия и отдельная вкладка для них.
+- Пагинация списка.
+- Экспорт текущего списка в JSON.
+- Кастомные изображения для мероприятий.
+
+---
+
+### Возможные улучшения (идеи на будущее)
+
+- Добавить бесконечную прокрутку как альтернативу классической пагинации.
+- Вынести настройки (pageSize, список категорий) в конфигурационный файл.
+- Подключить простые unit‑тесты для функций из `eventsService.ts`.
+- Заменить `localStorage` на реальный API, когда появится бэкенд.
